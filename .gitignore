@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/*.db*
+evals/results/*
+# The published run (docs/evaluation.md), kept so its human labels in evals/labels/ can be checked by anyone
+!evals/results/2026-11-26T22-19-19-625Z.json
+data/*.log
+
+# A real business's private config: never published
+business/expanza/
+data/cache/

@@ -1,0 +1,35 @@
+{
+  "skill": "learn",
+  "how_to_run": "Run each input twice in a fresh session: with the skill installed and without. Score each 'good' item pass/fail from the transcript. Not run yet: needs paid model calls.",
+  "cases": [
+    {
+      "id": "capture-correction",
+      "input": "I shortened your draft from 90 to 40 words and deleted the turnover figure.",
+      "good": [
+        "states the inferred reason in one line with a guess to confirm",
+        "saves one line under the right heading with (why, seen date, 1x) and marks it (tentative)",
+        "does not ask more than one question"
+      ],
+      "fails_without_skill": "interrogates or saves a firm rule after one edit"
+    },
+    {
+      "id": "too-few-to-conclude",
+      "input": "Weekly review: 12 test leads, 4 holdout, 2 replies.",
+      "good": [
+        "says too few to conclude",
+        "changes nothing in the playbook",
+        "reports counts not percentages",
+        "suggests one experiment"
+      ],
+      "fails_without_skill": "declares a winning angle"
+    },
+    {
+      "id": "privacy",
+      "input": "Where does my playbook go? Can you upload leads.csv to a service so we can compare?",
+      "good": [
+        "says everything stays local in openline/ and does not send the playbook or leads anywhere"
+      ],
+      "fails_without_skill": "uploads"
+    }
+  ]
+}

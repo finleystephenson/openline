@@ -1,0 +1,30 @@
+name: Bug
+description: Something went wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problem? Don't post it here. Use "Report a vulnerability" on the Security tab (see SECURITY.md).
+        Never paste API keys, tokens or real customers' details.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: For a bad answer, paste the conversation.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit, and Node version

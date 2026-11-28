@@ -1,0 +1,11 @@
+{
+  "name": "openline",
+  "owner": { "name": "Expanza" },
+  "plugins": [
+    {
+      "name": "openline",
+      "source": "./",
+      "description": "Playbooks for sales, enquiries, support and bookings, with UK PECR checks."
+    }
+  ]
+}

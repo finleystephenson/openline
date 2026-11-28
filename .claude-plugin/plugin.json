@@ -1,0 +1,21 @@
+{
+  "name": "openline",
+  "description": "Starter playbooks for every conversation a business has with its customers: find prospects, research, outreach, follow-up, enquiries, support, bookings and learning. UK rules built in.",
+  "author": {
+    "name": "Expanza"
+  },
+  "homepage": "https://github.com/finleystephenson/openline",
+  "repository": "https://github.com/finleystephenson/openline",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "support",
+    "bookings",
+    "outreach",
+    "leads",
+    "enquiries",
+    "uk",
+    "pecr"
+  ],
+  "skills": "./skills"
+}

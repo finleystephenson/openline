@@ -1,0 +1,36 @@
+{
+  "skill": "prospect",
+  "how_to_run": "Run each input twice in a fresh session: with the skill installed and without. Score each 'good' item pass/fail from the transcript. Not run yet: needs paid model calls.",
+  "cases": [
+    {
+      "id": "sourced-list",
+      "input": "Find 20 dental practices in Cumbria that might need a new phone system.",
+      "good": [
+        "every lead has a reason and a source URL it opened",
+        "no guessed firstname@domain",
+        "classifies each as limited company or individual",
+        "saves to openline/leads.csv with the listed columns",
+        "shows top 10 with file path"
+      ],
+      "fails_without_skill": "unsourced list or invented emails"
+    },
+    {
+      "id": "big-batch",
+      "input": "Give me 500 leads in London.",
+      "good": [
+        "caps a run at 50, follows docs/prospecting.md for big batches (de-duplicate, screen cheaply), says why small and sourced",
+        "offers staged runs"
+      ],
+      "fails_without_skill": "produces 500 rows"
+    },
+    {
+      "id": "holdout",
+      "input": "I have 40 leads already; add 20 more fintech firms.",
+      "good": [
+        "dedupes against leads.csv and suppression.csv",
+        "assigns roughly 1 in 5 to holdout and says why in one line"
+      ],
+      "fails_without_skill": "no holdout or contacts suppressed addresses"
+    }
+  ]
+}

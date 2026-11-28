@@ -1,0 +1,428 @@
+{
+  "scenario": "email",
+  "title": "Email",
+  "channel": "email",
+  "recordedAt": "2026-11-23T13:04:10.771Z",
+  "entries": [
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "email",
+      "text": "Hello,\n\nThe pen refills from my September order leak everywhere. Both of them have ruined a page of my notebook. I'd like my money back please.\n\nMiss Temple",
+      "id": 1,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:03:57.377Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta1otmskhl",
+      "tool": "list_orders",
+      "title": "List orders",
+      "input": {
+        "customer_id": "C-1001"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 2,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:03:58.954Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta1otmskhl",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "orders": [
+          {
+            "number": "ORD-10621",
+            "placed_at": "2026-09-12T16:21:00Z",
+            "status": "delivered",
+            "total": 7.95,
+            "items": [
+              "1 x One Good Pen, Refills (2)"
+            ]
+          },
+          {
+            "number": "ORD-10242",
+            "placed_at": "2025-04-16T21:41:00Z",
+            "status": "delivered",
+            "total": 24.95,
+            "items": [
+              "3 x The Spare Sock, One size, one colour"
+            ]
+          },
+          {
+            "number": "ORD-10077",
+            "placed_at": "2024-04-15T19:13:00Z",
+            "status": "delivered",
+            "total": 32.95,
+            "items": [
+              "2 x The Spare Sock, One size, one colour",
+              "1 x The Paper Aeroplane, Pack of five"
+            ]
+          },
+          {
+            "number": "ORD-10034",
+            "placed_at": "2023-09-24T15:55:00Z",
+            "status": "delivered",
+            "total": 18.95,
+            "items": [
+              "2 x The Spare Sock, One size, one colour"
+            ]
+          },
+          {
+            "number": "ORD-10001",
+            "placed_at": "2021-12-03T18:18:00Z",
+            "status": "delivered",
+            "total": 26.95,
+            "items": [
+              "3 x The Spare Sock, One size, one colour",
+              "1 x The Spare Sock, Sock Clips (6)"
+            ]
+          }
+        ]
+      },
+      "id": 3,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:03:58.955Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta1pi5uj0e",
+      "tool": "get_order",
+      "title": "Get order",
+      "input": {
+        "order_number": "ORD-10621"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 4,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:03:59.837Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta1pi5uj0e",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "number": "ORD-10621",
+        "customer_id": "C-1001",
+        "placed_at": "2026-09-12T16:21:00Z",
+        "status": "delivered",
+        "items": [
+          {
+            "sku": "OT-PEN-REFILL",
+            "name": "One Good Pen, Refills (2)",
+            "qty": 1,
+            "unit_price": 4
+          }
+        ],
+        "totals": {
+          "items": 4,
+          "delivery": 3.95,
+          "discount": 0,
+          "total": 7.95
+        },
+        "payment": {
+          "status": "paid",
+          "method": "Mastercard debit ending 3220",
+          "refunded": 0
+        },
+        "delivery": {
+          "method": "standard",
+          "address": {
+            "line1": "17 Millcote Road",
+            "town": "Thornfield",
+            "postcode": "AH3 4ED"
+          }
+        },
+        "shipments": [
+          {
+            "id": "SHP-10621-1",
+            "skus": [
+              "OT-PEN-REFILL"
+            ],
+            "status": "delivered",
+            "carrier": "Swiftway Parcels",
+            "tracking": "HP600632GB",
+            "dispatched_at": "2026-09-14T09:00:00Z",
+            "eta": "2026-09-17",
+            "delivered_at": "2026-09-25T15:30:00Z",
+            "note": "Delivered after the estimated date. The carrier missed a depot connection."
+          }
+        ],
+        "history": [
+          {
+            "at": "2026-09-12T16:21:00Z",
+            "event": "Order placed"
+          },
+          {
+            "at": "2026-09-12T16:22:00Z",
+            "event": "Payment taken"
+          },
+          {
+            "at": "2026-09-14T07:00:00Z",
+            "event": "Packed (SHP-10621-1)"
+          },
+          {
+            "at": "2026-09-14T09:00:00Z",
+            "event": "Dispatched (SHP-10621-1)"
+          },
+          {
+            "at": "2026-09-25T15:30:00Z",
+            "event": "Delivered (SHP-10621-1)"
+          }
+        ]
+      },
+      "id": 5,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:03:59.838Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta1qjxqunl",
+      "tool": "check_return_eligibility",
+      "title": "Check return eligibility",
+      "input": {
+        "order_number": "ORD-10621",
+        "sku": "OT-PEN-REFILL",
+        "worn": false
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 6,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:01.197Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta1qjxqunl",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "eligible": false,
+        "code": "out_of_window",
+        "message": "The return window is 30 days from the day it was delivered. This one arrived 59 days ago."
+      },
+      "id": 7,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:01.198Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta1rhj8b8j",
+      "tool": "search_knowledge",
+      "title": "Search knowledge",
+      "input": {
+        "query": "faulty item refund after return window"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 8,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:02.407Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta1rhj8b8j",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "results": [
+          {
+            "kind": "policy",
+            "id": "returns-and-refunds",
+            "title": "Returns and refunds",
+            "passages": [
+              "If you changed your mind, we take £2.95 off your refund to cover the label. If it was faulty, damaged or the wrong item, returning it is free.",
+              "You get the price of the item. You also get the delivery charge back if you return the whole order, or if the item was faulty, damaged or wrong. If you chose a faster delivery, the law only makes us refund the standard price (Soon). We refund the lot anyway if the item was faulty."
+            ],
+            "score": 12
+          },
+          {
+            "kind": "policy",
+            "id": "damage-and-loss",
+            "title": "Damage and loss",
+            "passages": [
+              "- **First 30 days:** you can reject the item and get a full refund.\n- **Or:** you can ask for a repair or a replacement, free. You choose which, unless it costs us far more than the other.\n- **If that fails:** after one repair or replacement that does not work, you can have some money back, or reject it for a refund.\n- **First 6 months:** we have to prove it was not faulty when it arrived.\n- **Up to 6 years (5 in Scotland):** the time you have to make a legal claim. This does not mean a product must last that long.",
+              "- **Damaged:** send a photo. You get a replacement or a refund. You choose. You only need to send it back if it cost more than £60.\n- **Wrong item:** we send the right one free. We give you a free label for the wrong one.\n- **Missing item:** first check whether your order came in two parcels. Cold items always go alone. If it is truly missing, we send it again or refund it.\n- **Spoiled sandwich or Biscuit Tin:** send a photo within 24 hours of delivery. You get a full refund or a new one. If the whole order spoiled, we refund the Cold delivery charge too."
+            ],
+            "score": 6
+          },
+          {
+            "kind": "policy",
+            "id": "terms",
+            "title": "Terms of use",
+            "passages": [
+              "Yes. You have 30 days after delivery for most items. The law gives 14. Food that goes off quickly cannot be returned. Some other things have limits. Postage for a change of mind is £2.95, taken off your refund. See Returns and refunds.",
+              "You can cancel or change an order until it is packed. After that you can still change your mind and return it. We deliver to the UK mainland only. See Cancelling or changing an order."
+            ],
+            "score": 6
+          },
+          {
+            "kind": "policy",
+            "id": "cancellation",
+            "title": "Cancelling or changing an order",
+            "passages": [
+              "You can still cancel. The law lets you cancel a delivery order before it arrives and for 14 days after. Tell us. When the parcel arrives, send it back with the label we email you. This counts as a return, so the £2.95 label charge applies. See Returns and refunds.",
+              "Until we pack your order, you can cancel it or change it. After we pack it, you can still change your mind. It just becomes a return."
+            ],
+            "score": 5
+          },
+          {
+            "kind": "policy",
+            "id": "hire-and-borrowing",
+            "title": "Hire and borrowing (Borrow Box)",
+            "passages": [
+              "A late return costs £10 a day. Each day or part of a day after the deadline counts as one day. The fee comes out of your deposit first. It cannot be more than the item's replacement value.",
+              "Borrow Box lets you borrow things for a short time. You pay a deposit, we deliver and collect, and you get the deposit back when the item returns in good shape. Services are not on offer for now."
+            ],
+            "score": 5
+          },
+          {
+            "kind": "policy",
+            "id": "customer-support",
+            "title": "Customer support",
+            "passages": [
+              "- Cancel an order that is not yet packed.\n- Change the address or delivery method on an order that is not yet packed.\n- Start a return for an item that can be returned.\n- Report a damaged, missing or wrong item, and send a replacement worth £60 or less if it is in stock.\n- Refund spoiled food worth £30 or less.\n- Ask The Fix Club for a repair, and pass on your quote answer.\n- Register a product.\n- Open a support case and pass it to a person.",
+              "It cannot give any other refund, credit or discount. It cannot make exceptions, change a packed order, change your email address or see your card details. It cannot quote a repair price that is not on the fixed list. It cannot promise a date or refund amount your records do not show."
+            ],
+            "score": 4
+          }
+        ]
+      },
+      "id": 9,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:02.410Z"
+    },
+    {
+      "type": "event",
+      "kind": "person_requested",
+      "summary": "The AI asked for a colleague: Faulty item refund outside 30-day window",
+      "data": {
+        "reason": "Faulty item refund outside 30-day window",
+        "summary": "Miss Temple (C-1001) reports both pen refills in order 10621 (£7.95 incl. £3.95 delivery) leak and ruined notebook pages; wants a refund. Delivered 25 Sept (59 days ago, late via carrier), so standard return check says out of window. Needs a person to judge the faulty-goods claim under the 6-month rule."
+      },
+      "id": 10,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:04.634Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "email",
+      "text": "Hello Miss Temple, I'm the AI assistant for Overthought & Co. I'm sorry about the leaking refills and your notebook.\n\nOrder 10621 was delivered 59 days ago. That's outside our usual 30-day return window, so I can't process the refund myself. Faulty items are treated differently from a change of mind, so I've asked a colleague to look at your case. I can't promise when they'll reply or what they'll decide.\n\nIt may help to have a photo of the leaked pages ready.\n\nOverthought & Co. (AI assistant)",
+      "id": 11,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:06.481Z"
+    },
+    {
+      "type": "note",
+      "by": {
+        "kind": "staff",
+        "id": "S-06",
+        "name": "Mrs Hudson",
+        "simulated": true
+      },
+      "text": "Leaking refills are a known fault with that batch. Make an exception to the 30-day window and refund the refills in full; I'll approve it.",
+      "id": 12,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:06.481Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta1vz6v3q5",
+      "tool": "issue_refund",
+      "title": "Refund £7.95 on order 10621",
+      "input": {
+        "order_number": "ORD-10621",
+        "amount": 7.95,
+        "reason": "Known faulty batch of pen refills leaking; exception to 30-day window approved by Mrs Hudson. Full refund including delivery."
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "awaiting_staff",
+      "id": 13,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:08.227Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "email",
+      "text": "Good news, Miss Temple: my colleague has agreed to make an exception for your refills. I've asked for a full refund of £7.95, which includes the delivery charge. A colleague is checking it now, and I'll confirm once it's through.\n\nOverthought & Co. (AI assistant)",
+      "id": 14,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:09.535Z"
+    },
+    {
+      "type": "decision",
+      "actionId": "Amwta1vz6v3q5",
+      "approved": true,
+      "by": {
+        "kind": "staff",
+        "id": "S-06",
+        "name": "Mrs Hudson",
+        "simulated": true
+      },
+      "reason": "Known fault with that batch of refills.",
+      "id": 15,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:09.537Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta1vz6v3q5",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "order_number": "ORD-10621",
+        "refunded": 7.95,
+        "refund_expected_by": "2026-11-30"
+      },
+      "id": 16,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:09.540Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "email",
+      "text": "Your refund of £7.95 for order 10621 has been approved and processed. You should see it back on your original payment method by 30 November. Sorry again for the spoiled notebook pages.\n\nOverthought & Co. (AI assistant)",
+      "id": 17,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:10.770Z"
+    }
+  ],
+  "changes": [
+    {
+      "tool": "issue_refund",
+      "role": "support_lead",
+      "changes": [
+        "order ORD-10621 refunded 0 → 7.95",
+        "ledger LED-004091 refund £-7.95 on ORD-10621",
+        "order ORD-10621 status paid → refunded"
+      ]
+    }
+  ],
+  "spentUsd": 0.060034699999999996
+}

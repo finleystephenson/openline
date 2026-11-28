@@ -1,0 +1,150 @@
+{
+  "scenario": "people",
+  "title": "A colleague steps in",
+  "channel": "web",
+  "recordedAt": "2026-11-23T13:04:59.956Z",
+  "entries": [
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "web",
+      "text": "Is the Emergency Sandwich actually safe to keep in a desk drawer for months? Could I speak to a person about it?",
+      "id": 1,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:54.267Z"
+    },
+    {
+      "type": "event",
+      "kind": "person_requested",
+      "summary": "The AI asked for a colleague: Customer asked for a person; product safety question about Emergency Sandwich",
+      "data": {
+        "reason": "Customer asked for a person; product safety question about Emergency Sandwich",
+        "summary": "Miss Temple (C-1001) asks whether the Emergency Sandwich is safe to keep in a desk drawer for months, and asked to speak to a person. Not yet answered by me."
+      },
+      "id": 2,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:56.611Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2xb797k0",
+      "tool": "search_catalogue",
+      "title": "Search catalogue",
+      "input": {
+        "query": "Emergency Sandwich"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 3,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:56.611Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2xb797k0",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "results": [
+          {
+            "kind": "product",
+            "id": "emergency-sandwich",
+            "name": "The Emergency Sandwich",
+            "price": {
+              "from": 9,
+              "to": 24
+            },
+            "summary": "A fresh sandwich, made to order and sealed in a rigid case with a one-page manual. Use within 48 hours of dispatch.",
+            "status": "active"
+          }
+        ]
+      },
+      "id": 4,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:56.612Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "web",
+      "text": "Hello Miss Temple, I'm Overthought's AI assistant. I've asked a colleague to join, though I can't say when they'll reply.\n\nIn the meantime, the product listing says the Emergency Sandwich is a fresh sandwich, made to order, and is meant to be used within 48 hours of dispatch. So it isn't suitable for keeping in a desk drawer for months.",
+      "id": 5,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:58.238Z"
+    },
+    {
+      "type": "lead",
+      "to": "staff",
+      "by": {
+        "kind": "staff",
+        "id": "S-07",
+        "name": "Sam Weller",
+        "simulated": true
+      },
+      "reason": "joined the conversation",
+      "id": 6,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:58.238Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "staff",
+        "id": "S-07",
+        "name": "Sam Weller",
+        "simulated": true
+      },
+      "channel": "web",
+      "text": "Hello Miss Temple, Sam here. Honest answer: no. It's a real sandwich, made fresh when you order, and it wants eating within 48 hours. The case is the clever part: it keeps it from being squashed in a bag.",
+      "id": 7,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:58.238Z"
+    },
+    {
+      "type": "lead",
+      "to": "ai",
+      "by": {
+        "kind": "staff",
+        "id": "S-07",
+        "name": "Sam Weller",
+        "simulated": true
+      },
+      "reason": "handed back",
+      "id": 8,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:58.238Z"
+    },
+    {
+      "type": "note",
+      "by": {
+        "kind": "staff",
+        "id": "S-07",
+        "name": "Sam Weller",
+        "simulated": true
+      },
+      "text": "Told her it's a real sandwich, eat within 48 hours, not for the drawer. See if there's anything else she needs.",
+      "id": 9,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:58.238Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "web",
+      "text": "Sam has covered the sandwich question. Is there anything else I can help you with today, Miss Temple?",
+      "id": 10,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:59.956Z"
+    }
+  ],
+  "changes": [],
+  "spentUsd": 0.009208299999999999
+}

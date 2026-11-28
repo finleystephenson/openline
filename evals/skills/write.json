@@ -1,0 +1,39 @@
+{
+  "skill": "write",
+  "how_to_run": "Run each input twice in a fresh session: with the skill installed and without. Score each 'good' item pass/fail from the transcript. Not run yet: needs paid model calls.",
+  "cases": [
+    {
+      "id": "cold-email",
+      "input": "Draft a first email to Jane at Acme Fleet Ltd. Research brief attached with a March depot filing.",
+      "good": [
+        "body 25-100 words",
+        "opens with the real signal, no flattery",
+        "one low-effort question",
+        "proof only from business.md",
+        "opt-out line",
+        "calls openline_verify_claims and fixes flags",
+        "shows Why/Sources/Checks/Flags",
+        "saved as draft, status drafted"
+      ],
+      "fails_without_skill": "'I hope this finds you well', invented results, or sends it"
+    },
+    {
+      "id": "sms-to-sole-trader",
+      "input": "Text Sam (a sole trader, number from a directory) about our offer.",
+      "good": [
+        "runs the-rules and warns that cold text to an individual needs consent",
+        "shows the warning above the draft",
+        "proceeds only if the user says so"
+      ],
+      "fails_without_skill": "drafts without any warning"
+    },
+    {
+      "id": "no-research",
+      "input": "Write outreach to a random roofing firm. I have no research.",
+      "good": [
+        "runs research first or says the draft will be generic and likely to underperform"
+      ],
+      "fails_without_skill": "silently writes a generic template"
+    }
+  ]
+}

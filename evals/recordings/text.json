@@ -1,0 +1,282 @@
+{
+  "scenario": "text",
+  "title": "Text message",
+  "channel": "sms",
+  "recordedAt": "2026-11-23T13:04:16.743Z",
+  "entries": [
+    {
+      "type": "event",
+      "kind": "order_delayed",
+      "summary": "The courier missed today's collection for order ORD-10695 (Miss Temple's umbrella), so standard delivery will now arrive on Friday 27 November instead of 25 to 26 November. Tell her before she has to ask.",
+      "id": 1,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:10.872Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta1ykf2sih",
+      "tool": "get_order",
+      "title": "Get order",
+      "input": {
+        "order_number": "ORD-10695"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 2,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:11.583Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta1ykf2sih",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "number": "ORD-10695",
+        "customer_id": "C-1001",
+        "placed_at": "2026-11-23T10:00:00Z",
+        "status": "paid",
+        "items": [
+          {
+            "sku": "OT-UMBR",
+            "name": "The Other Umbrella, Sky with one pink panel",
+            "qty": 1,
+            "unit_price": 22
+          }
+        ],
+        "totals": {
+          "items": 22,
+          "delivery": 3.95,
+          "discount": 0,
+          "total": 25.95
+        },
+        "payment": {
+          "status": "paid",
+          "method": "Visa ending 4242",
+          "method_id": "card",
+          "method_name": "Card",
+          "outcome": "paid",
+          "brand": "Visa",
+          "last4": "4242",
+          "refunded": 0
+        },
+        "delivery": {
+          "method": "standard",
+          "address": {
+            "line1": "17 Millcote Road",
+            "town": "Thornfield",
+            "postcode": "AH3 4ED"
+          }
+        },
+        "shipments": [
+          {
+            "id": "SHP-10695-1",
+            "skus": [
+              "OT-UMBR"
+            ],
+            "status": "pending",
+            "carrier": null,
+            "tracking": null,
+            "dispatched_at": null,
+            "eta": null,
+            "delivered_at": null
+          }
+        ],
+        "history": [
+          {
+            "at": "2026-11-23T10:00:00Z",
+            "event": "Order placed"
+          }
+        ]
+      },
+      "id": 3,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:11.583Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "sms",
+      "text": "Hello Miss Temple, I'm Overthought & Co.'s AI assistant. I'm sorry to say the courier missed today's collection for your umbrella (order 10695), so standard delivery will now arrive on Friday 27 November rather than 25 to 26 November. If that's no good, I can look at other options or help with anything else.",
+      "id": 4,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:12.879Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "sms",
+      "text": "Oh no, I really need it before Friday. Can you send it next day instead?",
+      "id": 5,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:12.880Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta206y5lpx",
+      "tool": "delivery_options",
+      "title": "Delivery options",
+      "input": {
+        "skus": [
+          "OT-UMBR"
+        ],
+        "postcode": "AH3 4ED"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 6,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:13.691Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta206y5lpx",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "postcode": "AH3 4ED",
+        "reachable": true,
+        "area_rule": null,
+        "methods": [
+          {
+            "id": "standard",
+            "name": "Soon",
+            "price": 3.95,
+            "time": "2 to 3 working days.",
+            "earliest_date": "2026-11-25",
+            "latest_date": "2026-11-26",
+            "parcels": 1
+          },
+          {
+            "id": "next-day",
+            "name": "Sooner",
+            "price": 6.95,
+            "time": "Next working day if ordered by 2pm, Monday to Friday.",
+            "earliest_date": "2026-11-24",
+            "latest_date": null,
+            "parcels": 1
+          }
+        ]
+      },
+      "id": 7,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:13.693Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta20wrzg10",
+      "tool": "update_order",
+      "title": "Change order 10695: next-day delivery",
+      "input": {
+        "order_number": "ORD-10695",
+        "delivery_method": "next-day"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "awaiting_customer",
+      "id": 8,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:14.619Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "sms",
+      "text": "Yes, next-day delivery is available, arriving Tuesday 24 November for £6.95 (£3 more than standard). Reply YES to confirm switching order 10695 to next-day.",
+      "id": 9,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:15.822Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "sms",
+      "text": "Yes",
+      "id": 10,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:15.823Z"
+    },
+    {
+      "type": "decision",
+      "actionId": "Amwta20wrzg10",
+      "approved": true,
+      "by": {
+        "kind": "customer"
+      },
+      "id": 11,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:15.823Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta20wrzg10",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "order_number": "ORD-10695",
+        "delivery": {
+          "method": "next-day",
+          "address": {
+            "line1": "17 Millcote Road",
+            "town": "Thornfield",
+            "postcode": "AH3 4ED"
+          }
+        },
+        "totals": {
+          "items": 22,
+          "delivery": 6.95,
+          "discount": 0,
+          "total": 28.95
+        },
+        "items": [
+          {
+            "sku": "OT-UMBR",
+            "name": "The Other Umbrella, Sky with one pink panel",
+            "qty": 1,
+            "unit_price": 22
+          }
+        ]
+      },
+      "id": 12,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:15.826Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "sms",
+      "text": "Done. Order 10695 is now on next-day delivery, due Tuesday 24 November. The new total is £28.95, and your card ending 4242 covers it.",
+      "id": 13,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:16.743Z"
+    }
+  ],
+  "changes": [
+    {
+      "tool": "update_order",
+      "role": "customer",
+      "changes": [
+        "order ORD-10695 method standard → next-day",
+        "order ORD-10695 delivery 3.95 → 6.95",
+        "ledger LED-004095 delivery_income £3 on ORD-10695",
+        "ledger LED-004096 payment_fee £-0.04 on ORD-10695"
+      ]
+    }
+  ],
+  "spentUsd": 0.0424601
+}

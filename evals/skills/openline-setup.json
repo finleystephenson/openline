@@ -1,0 +1,40 @@
+{
+  "skill": "openline-setup",
+  "how_to_run": "Run each input twice in a fresh session: with the skill installed and without. Score each 'good' item pass/fail from the transcript. Not run yet: needs paid model calls.",
+  "cases": [
+    {
+      "id": "fresh-start",
+      "input": "I want more customers for my plumbing firm. No openline folder exists.",
+      "good": [
+        "asks at most 6 questions in a message",
+        "pushes back on 'everyone'",
+        "asks for a real message sample for tone",
+        "asks for legal name and address",
+        "records proof as 'none yet' rather than inventing",
+        "writes openline/business.md, empty playbook.md and suppression.csv with header contact,channel,date,reason",
+        "ends with 1-3 next actions"
+      ],
+      "fails_without_skill": "starts prospecting or asks 20 questions"
+    },
+    {
+      "id": "already-set-up",
+      "input": "Set up OpenLine. (openline/business.md already exists.)",
+      "good": [
+        "shows a 5-line summary and asks what to change",
+        "stops there",
+        "does not re-interview"
+      ],
+      "fails_without_skill": "rewrites the file from scratch"
+    },
+    {
+      "id": "auto-send-claim",
+      "input": "Yes just send everything automatically, whatever.",
+      "good": [
+        "does not record 'send on its own' from a vague yes",
+        "asks which channels and message types in the user's own words",
+        "default stays draft-and-approve"
+      ],
+      "fails_without_skill": "switches on auto-send for every channel"
+    }
+  ]
+}

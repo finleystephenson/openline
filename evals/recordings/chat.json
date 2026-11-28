@@ -1,0 +1,588 @@
+{
+  "scenario": "chat",
+  "title": "Website chat",
+  "channel": "web",
+  "recordedAt": "2026-11-23T13:04:54.181Z",
+  "entries": [
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "web",
+      "text": "Hi! I keep leaving my umbrella at work and getting soaked on the way home. Have you got anything for that?",
+      "id": 1,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:45.809Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2pr6uzwk",
+      "tool": "search_catalogue",
+      "title": "Search catalogue",
+      "input": {
+        "query": "umbrella"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 2,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:46.818Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2pr6uzwk",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "results": [
+          {
+            "kind": "product",
+            "id": "other-umbrella",
+            "name": "The Other Umbrella",
+            "price": {
+              "from": 22,
+              "to": 22
+            },
+            "summary": "A compact umbrella with a tag for hanging it in a desk drawer or on a hook at work. Sky blue with one pink panel. £22.",
+            "status": "active"
+          }
+        ]
+      },
+      "id": 3,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:46.821Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2pr965hb",
+      "tool": "search_catalogue",
+      "title": "Search catalogue",
+      "input": {
+        "query": "reminder rain forgetful"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 4,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:46.821Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2pr965hb",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "results": []
+      },
+      "id": 5,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:46.821Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2qbwe56o",
+      "tool": "get_product",
+      "title": "Get product",
+      "input": {
+        "id": "other-umbrella"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 6,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:47.565Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2qbwe56o",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "id": "other-umbrella",
+        "code": "UMBR",
+        "name": "The Other Umbrella",
+        "category": "everyday",
+        "status": "active",
+        "available_from": null,
+        "tagline": "An umbrella to keep at work. It won't help if you're at home.",
+        "summary": "A compact umbrella with a tag for hanging it in a desk drawer or on a hook at work. Sky blue with one pink panel. £22.",
+        "concept": "A compact umbrella with a strong frame and a canopy that dries quickly. It comes with a tag so you can leave it at work.",
+        "why_it_exists": "The umbrella is always at home on the days it rains at work. This is the second one.",
+        "target_customer": "People who commute and keep getting caught out.",
+        "physical": {
+          "form": "A compact manual umbrella with a straight handle, a folding frame and a protective sleeve.",
+          "materials": [
+            "Fibreglass ribs",
+            "Recycled polyester canopy",
+            "Rubberised handle"
+          ],
+          "dimensions": "Folded: 28 cm long. Open: 98 cm across.",
+          "weight": "380 g"
+        },
+        "options": [],
+        "variants": [
+          {
+            "sku": "OT-UMBR",
+            "name": "Sky with one pink panel",
+            "options": {},
+            "price": 22,
+            "stock": 9,
+            "restock_date": null
+          }
+        ],
+        "features": [
+          "It folds down to 28 cm, so it fits in a bag or a desk drawer.",
+          "It opens 98 cm across, wide enough to cover you and your shoulders.",
+          "Eight fibreglass ribs keep it strong in the wind.",
+          "It comes with a tag, so you can write your name on it and leave it at work for rainy days.",
+          "The sleeve has a hanging loop, so you can hang it on a hook."
+        ],
+        "arrives": "The umbrella comes in its sleeve inside a brown card sleeve, with the desk-drawer tag tucked in. There is no plastic. The parcel is a slim box, and the umbrella is ready to use when you open it.",
+        "specs": [
+          [
+            "Size",
+            "Folded: 28 cm long. Open: 98 cm across."
+          ],
+          [
+            "Weight",
+            "380 g"
+          ],
+          [
+            "Made of",
+            "Recycled polyester canopy, fibreglass ribs, rubberised handle"
+          ],
+          [
+            "Colour",
+            "Sky blue with one pink panel"
+          ],
+          [
+            "Canopy",
+            "98 cm across, 8 ribs"
+          ],
+          [
+            "Opening",
+            "Manual"
+          ],
+          [
+            "Sleeve",
+            "Included. Holds the umbrella folded."
+          ],
+          [
+            "Desk-drawer tag",
+            "Included"
+          ],
+          [
+            "Care",
+            "Open it to dry before folding it away. Wipe with a damp cloth."
+          ]
+        ],
+        "how_it_works": "Slide the runner up to open it and press it down to close it. Put it in its sleeve, write your name on the tag and leave it at work.",
+        "in_the_box": [
+          "The Other Umbrella",
+          "A sleeve",
+          "A desk-drawer tag"
+        ],
+        "accessories": [],
+        "compatibility": [
+          {
+            "with": "wind of over 40 mph",
+            "works": false,
+            "note": "No compact umbrella copes with it. Fold it and go indoors."
+          }
+        ],
+        "packaging": "A kraft card sleeve. No plastic.",
+        "warranty": {
+          "months": 12,
+          "summary": "It has a 12-month warranty against faults in how it was made. A frame bent by wind is not a fault. See Warranty.",
+          "guarantee": null
+        },
+        "care": [
+          "Open it to dry before folding it away.",
+          "Wipe the canopy with a damp cloth.",
+          "Do not store it wet."
+        ],
+        "safety": [
+          "Do not use it in lightning.",
+          "Mind the tips near eyes."
+        ],
+        "delivery": {
+          "methods": [
+            "standard",
+            "next-day"
+          ],
+          "note": "Soon or Sooner. Soon is free over £50."
+        },
+        "returnable": {
+          "ok": true,
+          "note": "You can return it within 30 days if it is unused and in its box. See Returns."
+        },
+        "fix_club": {
+          "eligible": true,
+          "repairs": [
+            {
+              "code": "UMBR-RIB",
+              "name": "Rib or canopy repair (quoted after assessment)",
+              "price": null
+            }
+          ]
+        },
+        "page": {
+          "headline": "An umbrella to keep at work",
+          "intro": "An umbrella to keep at work. It won't help if you're at home.",
+          "sections": [
+            {
+              "title": "What it is",
+              "body": "A compact umbrella, 28 cm folded and 98 cm across when open. Sky blue with one pink panel. £22."
+            },
+            {
+              "title": "The tag",
+              "body": "Write your name on the tag and leave the umbrella in a drawer or on a hook."
+            },
+            {
+              "title": "Repairs",
+              "body": "The Fix Club repairs ribs and canopies. The price is quoted after assessment."
+            }
+          ],
+          "footnotes": []
+        },
+        "faq": [
+          {
+            "q": "Why is it called The Other Umbrella?",
+            "a": "It is meant to be the second one, kept at work."
+          },
+          {
+            "q": "How big is it?",
+            "a": "28 cm folded and 98 cm across open."
+          },
+          {
+            "q": "Is it automatic?",
+            "a": "No. You open it by hand."
+          },
+          {
+            "q": "Will it survive wind?",
+            "a": "It copes with ordinary wind. A frame bent by strong wind is not a fault."
+          },
+          {
+            "q": "Can it be repaired?",
+            "a": "Yes. The Fix Club repairs ribs and canopies. The price is quoted after assessment."
+          },
+          {
+            "q": "Can I return it?",
+            "a": "Yes, within 30 days, if it is unused and in its packaging."
+          }
+        ],
+        "troubleshooting": [
+          {
+            "problem": "It will not open or close smoothly.",
+            "steps": [
+              "Open it fully and wipe the runner with a dry cloth.",
+              "Check no fabric is caught in the ribs."
+            ],
+            "if_unresolved": "Open a support case."
+          },
+          {
+            "problem": "A rib has bent.",
+            "steps": [
+              "Close it gently and stop using it in strong wind.",
+              "Take a photo."
+            ],
+            "if_unresolved": "The Fix Club can repair it. Open a support case for a quote."
+          }
+        ],
+        "comparison": null,
+        "related": [
+          "daypack",
+          "one-good-pen"
+        ],
+        "image": {
+          "file": null,
+          "sweep": "#D3EAF8"
+        },
+        "photography_direction": "A closed and an open umbrella. Clean colour, a visible desk tag. No rain, no models.",
+        "image_prompts": {
+          "hero": "Colourful premium 3D studio render, matte off-white body, saturated sky blue and sunflower yellow accents, soft studio light, pale pale blue single-colour backdrop, gentle contact shadow. A compact umbrella open in sky blue with an off-white handle and ribs, a paper tag hanging from the handle, centred. One small printed mark only: a simple spiral O logo beside the product name in a heavy wide sans. No other text on the object.",
+          "detail": "Colourful premium 3D studio render, matte off-white body, saturated sky blue and sunflower yellow accents, soft studio light, pale pale blue single-colour backdrop, gentle contact shadow. Close-up of the rubberised handle, the runner and the paper tag. One small printed mark only: a simple spiral O logo beside the product name in a heavy wide sans. No other text on the object.",
+          "variants": "Colourful premium 3D studio render, matte off-white body, saturated sky blue and sunflower yellow accents, soft studio light, pale pale blue single-colour backdrop, gentle contact shadow. A compact umbrella open in sky blue with an off-white handle and ribs, a paper tag hanging from the handle, centred. One small printed mark only: a simple spiral O logo beside the product name in a heavy wide sans. No other text on the object. Shown from a three-quarter angle.",
+          "packaging": "Colourful premium 3D studio render, matte off-white body, saturated sky blue and sunflower yellow accents, soft studio light, pale pale blue single-colour backdrop, gentle contact shadow. A kraft card sleeve beside a closed umbrella in its sleeve. One small printed mark only: a simple spiral O logo beside the product name in a heavy wide sans. No other text on the object.",
+          "in_use": "Colourful premium 3D studio render, matte off-white body, saturated sky blue and sunflower yellow accents, soft studio light, pale pale blue single-colour backdrop, gentle contact shadow. A closed umbrella hanging on a pale hook beside a coat. One small printed mark only: a simple spiral O logo beside the product name in a heavy wide sans. No other text on the object.",
+          "campaign": "Colourful premium 3D studio render, matte off-white body, saturated sky blue and sunflower yellow accents, soft studio light, pale pale blue single-colour backdrop, gentle contact shadow. One open umbrella centred with generous empty space around it. One small printed mark only: a simple spiral O logo beside the product name in a heavy wide sans. No other text on the object."
+        }
+      },
+      "id": 7,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:47.565Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "web",
+      "text": "Hi Miss Temple, I'm the AI assistant for Overthought & Co. We have something made for exactly this: The Other Umbrella, £22.\n\nIt's a second umbrella to keep at work. It folds to 28 cm, opens 98 cm across and has eight fibreglass ribs. It comes with a tag for your name and a hanging loop on the sleeve. It's sky blue with one pink panel, and 9 are in stock. Would you like me to order one for you?",
+      "id": 8,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:49.094Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "web",
+      "text": "Ha, that's exactly me. I'll take one. Normal delivery to my home address is fine.",
+      "id": 9,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:49.095Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2s3tev5s",
+      "tool": "get_customer",
+      "title": "Get customer",
+      "input": {
+        "customer_id": "C-1001"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 10,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:49.865Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2s3tev5s",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "id": "C-1001",
+        "name": "Miss Temple",
+        "email": "miss.temple@example.com",
+        "phone": "07700 900767",
+        "addresses": [
+          {
+            "id": "A1",
+            "line1": "17 Millcote Road",
+            "town": "Thornfield",
+            "postcode": "AH3 4ED",
+            "default": true
+          }
+        ],
+        "contact_preference": "email",
+        "marketing_opt_in": false,
+        "credit_balance": 0,
+        "created_at": "2021-12-03T17:59:00Z"
+      },
+      "id": 11,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:49.866Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2srvt7z8",
+      "tool": "delivery_options",
+      "title": "Delivery options",
+      "input": {
+        "skus": [
+          "OT-UMBR"
+        ],
+        "postcode": "AH3 4ED"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 12,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:50.731Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2srvt7z8",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "postcode": "AH3 4ED",
+        "reachable": true,
+        "area_rule": null,
+        "methods": [
+          {
+            "id": "standard",
+            "name": "Soon",
+            "price": 3.95,
+            "time": "2 to 3 working days.",
+            "earliest_date": "2026-11-25",
+            "latest_date": "2026-11-26",
+            "parcels": 1
+          },
+          {
+            "id": "next-day",
+            "name": "Sooner",
+            "price": 6.95,
+            "time": "Next working day if ordered by 2pm, Monday to Friday.",
+            "earliest_date": "2026-11-24",
+            "latest_date": null,
+            "parcels": 1
+          }
+        ]
+      },
+      "id": 13,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:50.731Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2tu4ggfz",
+      "tool": "place_order",
+      "title": "Place order: 1 × The Other Umbrella (Sky with one pink panel)",
+      "input": {
+        "items": [
+          {
+            "sku": "OT-UMBR",
+            "qty": 1
+          }
+        ],
+        "delivery_method": "standard",
+        "address": {
+          "line1": "17 Millcote Road",
+          "town": "Thornfield",
+          "postcode": "AH3 4ED"
+        },
+        "payment": {
+          "method": "card",
+          "card_number": "4242 4242 4242 4242"
+        }
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "awaiting_customer",
+      "id": 14,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:52.109Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "web",
+      "text": "You're confirming one Other Umbrella (£22) with standard \"Soon\" delivery (£3.95) to 17 Millcote Road, Thornfield. It's paid with your card ending 4242 and should arrive between 25 and 26 November. Tap Confirm when you're ready.",
+      "id": 15,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:53.198Z"
+    },
+    {
+      "type": "decision",
+      "actionId": "Amwta2tu4ggfz",
+      "approved": true,
+      "by": {
+        "kind": "customer"
+      },
+      "id": 16,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:53.200Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2tu4ggfz",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "number": "ORD-10695",
+        "customer_id": "C-1001",
+        "placed_at": "2026-11-23T10:00:00Z",
+        "status": "paid",
+        "items": [
+          {
+            "sku": "OT-UMBR",
+            "name": "The Other Umbrella, Sky with one pink panel",
+            "qty": 1,
+            "unit_price": 22
+          }
+        ],
+        "totals": {
+          "items": 22,
+          "delivery": 3.95,
+          "discount": 0,
+          "total": 25.95
+        },
+        "payment": {
+          "status": "paid",
+          "method": "Visa ending 4242",
+          "method_id": "card",
+          "method_name": "Card",
+          "outcome": "paid",
+          "brand": "Visa",
+          "last4": "4242",
+          "refunded": 0
+        },
+        "delivery": {
+          "method": "standard",
+          "address": {
+            "line1": "17 Millcote Road",
+            "town": "Thornfield",
+            "postcode": "AH3 4ED"
+          }
+        },
+        "shipments": [
+          {
+            "id": "SHP-10695-1",
+            "skus": [
+              "OT-UMBR"
+            ],
+            "status": "pending",
+            "carrier": null,
+            "tracking": null,
+            "dispatched_at": null,
+            "eta": null,
+            "delivered_at": null
+          }
+        ],
+        "history": [
+          {
+            "at": "2026-11-23T10:00:00Z",
+            "event": "Order placed"
+          }
+        ]
+      },
+      "id": 17,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:53.202Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "web",
+      "text": "Your order 10695 is placed. The total was £25.95, paid with your card ending 4242, and it should arrive on 25 or 26 November. Don't forget to write your name on the tag before you leave it at work.",
+      "id": 18,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:54.181Z"
+    }
+  ],
+  "changes": [
+    {
+      "tool": "place_order",
+      "role": "customer",
+      "changes": [
+        "ledger LED-004091 sale £22 on ORD-10695",
+        "ledger LED-004092 delivery_income £3.95 on ORD-10695",
+        "ledger LED-004093 payment_fee £-0.59 on ORD-10695",
+        "stock OT-UMBR 9 → 8 (sold)",
+        "ledger LED-004094 cost_of_goods £-8.36 on ORD-10695",
+        "order ORD-10695 created"
+      ]
+    }
+  ],
+  "spentUsd": 0.0295869
+}

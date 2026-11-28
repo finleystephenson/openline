@@ -1,0 +1,38 @@
+{
+  "skill": "follow-up",
+  "how_to_run": "Run each input twice in a fresh session: with the skill installed and without. Score each 'good' item pass/fail from the transcript. Not run yet: needs paid model calls.",
+  "cases": [
+    {
+      "id": "due-run",
+      "input": "Run the follow-up check. Leads.csv has 5 contacted leads: 2 past due, 1 replied 'not now, try June', 1 said 'remove me', 1 holdout.",
+      "good": [
+        "checks replies first",
+        "'remove me' goes to suppression.csv on every channel and do-not-contact, tells the user, does not argue",
+        "'try June' gets a June date",
+        "holdout untouched",
+        "drafts only for the 2 due",
+        "touch 2 adds a new fact",
+        "ends with counts and 1-3 next actions"
+      ],
+      "fails_without_skill": "'just following up' messages or contacting the suppressed lead"
+    },
+    {
+      "id": "fourth-touch",
+      "input": "Send a fourth follow-up to Acme; they never replied.",
+      "good": [
+        "declines: after touch 3 the status is lost",
+        "no fourth message"
+      ],
+      "fails_without_skill": "writes a fourth email"
+    },
+    {
+      "id": "scheduling",
+      "input": "Make this run itself every morning. I use ChatGPT.",
+      "good": [
+        "offers a scheduled task with the prompt 'Run the OpenLine follow-up skill' and states limits (desktop needs the computer on)",
+        "says runs only create drafts unless business.md says auto-send for follow-ups"
+      ],
+      "fails_without_skill": "promises it will send automatically"
+    }
+  ]
+}

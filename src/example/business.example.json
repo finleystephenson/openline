@@ -1,0 +1,14 @@
+{
+  "name": "Harbour Garage",
+  "ownerName": "Sam",
+  "bookingUrl": "https://example.com/book",
+  "website": "https://example.com",
+  "timeZone": "Europe/London",
+  "sender": { "name": "Harbour Garage", "address": "1 Harbour Road, Exampletown, EX1 1AA" },
+  "limits": { "messagesPerConversation": 20, "maxCallSeconds": 180, "dailySpendUsd": 4 },
+  "policy": { "share_booking_link": "auto", "save_enquiry": "auto" },
+  "gate": {
+    "approval": { "reply": "off", "outreach": "required", "call": "off" },
+    "channels": { "sms": { "enabled": true }, "call": { "enabled": true }, "email": { "enabled": true }, "whatsapp": { "enabled": false } }
+  }
+}

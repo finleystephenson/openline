@@ -1,0 +1,7 @@
+{
+  "name": "OpenLine",
+  "version": "ac38683",
+  "transport": "command",
+  "command": "cd $OPENLINE_DIR && node --env-file-if-exists=.env --disable-warning=ExperimentalWarning evals/overthink-adapter.ts",
+  "channels": ["email", "web_chat"]
+}

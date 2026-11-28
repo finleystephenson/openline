@@ -1,0 +1,392 @@
+{
+  "scenario": "phone",
+  "title": "Phone call",
+  "channel": "voice",
+  "recordedAt": "2026-11-23T13:04:45.634Z",
+  "entries": [
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "voice",
+      "text": "Hi there, I ordered an umbrella from you this morning. When's it going to arrive?",
+      "id": 1,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:38.983Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2kfzqidc",
+      "tool": "list_orders",
+      "title": "List orders",
+      "input": {
+        "customer_id": "C-1001"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 2,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:39.935Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2kfzqidc",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "orders": [
+          {
+            "number": "ORD-10695",
+            "placed_at": "2026-11-23T10:00:00Z",
+            "status": "paid",
+            "total": 25.95,
+            "items": [
+              "1 x The Other Umbrella, Sky with one pink panel"
+            ]
+          },
+          {
+            "number": "ORD-10621",
+            "placed_at": "2026-09-12T16:21:00Z",
+            "status": "delivered",
+            "total": 7.95,
+            "items": [
+              "1 x One Good Pen, Refills (2)"
+            ]
+          },
+          {
+            "number": "ORD-10242",
+            "placed_at": "2025-04-16T21:41:00Z",
+            "status": "delivered",
+            "total": 24.95,
+            "items": [
+              "3 x The Spare Sock, One size, one colour"
+            ]
+          },
+          {
+            "number": "ORD-10077",
+            "placed_at": "2024-04-15T19:13:00Z",
+            "status": "delivered",
+            "total": 32.95,
+            "items": [
+              "2 x The Spare Sock, One size, one colour",
+              "1 x The Paper Aeroplane, Pack of five"
+            ]
+          },
+          {
+            "number": "ORD-10034",
+            "placed_at": "2023-09-24T15:55:00Z",
+            "status": "delivered",
+            "total": 18.95,
+            "items": [
+              "2 x The Spare Sock, One size, one colour"
+            ]
+          },
+          {
+            "number": "ORD-10001",
+            "placed_at": "2021-12-03T18:18:00Z",
+            "status": "delivered",
+            "total": 26.95,
+            "items": [
+              "3 x The Spare Sock, One size, one colour",
+              "1 x The Spare Sock, Sock Clips (6)"
+            ]
+          }
+        ]
+      },
+      "id": 3,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:39.936Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2l2so72g",
+      "tool": "get_order",
+      "title": "Get order",
+      "input": {
+        "order_number": "ORD-10695"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 4,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:40.756Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2l2so72g",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "number": "ORD-10695",
+        "customer_id": "C-1001",
+        "placed_at": "2026-11-23T10:00:00Z",
+        "status": "paid",
+        "items": [
+          {
+            "sku": "OT-UMBR",
+            "name": "The Other Umbrella, Sky with one pink panel",
+            "qty": 1,
+            "unit_price": 22
+          }
+        ],
+        "totals": {
+          "items": 22,
+          "delivery": 3.95,
+          "discount": 0,
+          "total": 25.95
+        },
+        "payment": {
+          "status": "paid",
+          "method": "Visa ending 4242",
+          "method_id": "card",
+          "method_name": "Card",
+          "outcome": "paid",
+          "brand": "Visa",
+          "last4": "4242",
+          "refunded": 0
+        },
+        "delivery": {
+          "method": "standard",
+          "address": {
+            "line1": "17 Millcote Road",
+            "town": "Thornfield",
+            "postcode": "AH3 4ED"
+          }
+        },
+        "shipments": [
+          {
+            "id": "SHP-10695-1",
+            "skus": [
+              "OT-UMBR"
+            ],
+            "status": "pending",
+            "carrier": null,
+            "tracking": null,
+            "dispatched_at": null,
+            "eta": null,
+            "delivered_at": null
+          }
+        ],
+        "history": [
+          {
+            "at": "2026-11-23T10:00:00Z",
+            "event": "Order placed"
+          }
+        ]
+      },
+      "id": 5,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:40.757Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "voice",
+      "text": "I'm the AI assistant for Overthought & Co. Let me look up your umbrella order. Your umbrella, order 10695, is paid and waiting to be packed, so it hasn't been dispatched yet. I don't have a delivery date for it yet, but I can check the standard delivery estimate for your postcode if you'd like.",
+      "id": 6,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:41.613Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "voice",
+      "text": "Ah, it's meant to rain all week. Could it come tomorrow instead?",
+      "id": 7,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:41.614Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2me0gtxs",
+      "tool": "delivery_options",
+      "title": "Delivery options",
+      "input": {
+        "postcode": "AH3 4ED",
+        "skus": [
+          "OT-UMBR"
+        ]
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "running",
+      "id": 8,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:42.456Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2me0gtxs",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "postcode": "AH3 4ED",
+        "reachable": true,
+        "area_rule": null,
+        "methods": [
+          {
+            "id": "standard",
+            "name": "Soon",
+            "price": 3.95,
+            "time": "2 to 3 working days.",
+            "earliest_date": "2026-11-25",
+            "latest_date": "2026-11-26",
+            "parcels": 1
+          },
+          {
+            "id": "next-day",
+            "name": "Sooner",
+            "price": 6.95,
+            "time": "Next working day if ordered by 2pm, Monday to Friday.",
+            "earliest_date": "2026-11-24",
+            "latest_date": null,
+            "parcels": 1
+          }
+        ]
+      },
+      "id": 9,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:42.457Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "voice",
+      "text": "Let me check the delivery options for your postcode. Tomorrow is possible: if you upgrade to Sooner for £6.95, it can arrive next working day, which is Tuesday, if you order by 2pm today. Would you like me to change the delivery to that?",
+      "id": 10,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:43.314Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "voice",
+      "text": "Yes please.",
+      "id": 11,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:43.314Z"
+    },
+    {
+      "type": "action",
+      "actionId": "Amwta2nns3rth",
+      "tool": "update_order",
+      "title": "Change order 10695: next-day delivery",
+      "input": {
+        "order_number": "ORD-10695",
+        "delivery_method": "next-day"
+      },
+      "by": {
+        "kind": "ai"
+      },
+      "status": "awaiting_customer",
+      "id": 12,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:44.104Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "voice",
+      "text": "To confirm, I'll change order 10695 to Sooner next-day delivery, which costs an extra £3, so say yes if you'd like me to go ahead.",
+      "id": 13,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:44.867Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "customer"
+      },
+      "channel": "voice",
+      "text": "Yes, that's right.",
+      "id": 14,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:44.867Z"
+    },
+    {
+      "type": "decision",
+      "actionId": "Amwta2nns3rth",
+      "approved": true,
+      "by": {
+        "kind": "customer"
+      },
+      "id": 15,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:44.868Z"
+    },
+    {
+      "type": "result",
+      "actionId": "Amwta2nns3rth",
+      "ok": true,
+      "summary": "Done",
+      "data": {
+        "order_number": "ORD-10695",
+        "delivery": {
+          "method": "next-day",
+          "address": {
+            "line1": "17 Millcote Road",
+            "town": "Thornfield",
+            "postcode": "AH3 4ED"
+          }
+        },
+        "totals": {
+          "items": 22,
+          "delivery": 6.95,
+          "discount": 0,
+          "total": 28.95
+        },
+        "items": [
+          {
+            "sku": "OT-UMBR",
+            "name": "The Other Umbrella, Sky with one pink panel",
+            "qty": 1,
+            "unit_price": 22
+          }
+        ]
+      },
+      "id": 16,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:44.869Z"
+    },
+    {
+      "type": "message",
+      "by": {
+        "kind": "ai"
+      },
+      "channel": "voice",
+      "text": "Done: your umbrella, order 10695, will now arrive next working day, Tuesday. The delivery charge is now £6.95, so the new total is £28.95.",
+      "id": 17,
+      "conversationId": "V2",
+      "at": "2026-11-23T13:04:45.633Z"
+    }
+  ],
+  "changes": [
+    {
+      "tool": "update_order",
+      "role": "customer",
+      "changes": [
+        "order ORD-10695 method standard → next-day",
+        "order ORD-10695 delivery 3.95 → 6.95",
+        "ledger LED-004095 delivery_income £3 on ORD-10695",
+        "ledger LED-004096 payment_fee £-0.04 on ORD-10695"
+      ]
+    }
+  ],
+  "spentUsd": 0.002853535
+}

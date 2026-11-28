@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLine · try it</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* The demo page. Plain on purpose: the conversation is the show. */
+  :root{--paper:#F4F6FA;--card:#fff;--tint:#E7ECF5;--ink:#0B1730;--ink-2:#55607A;--rule:#CFD7E6;--spark:#FF653C;--wash:#FFE8DF}
+  *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+  h1{font:600 clamp(2.2rem,6vw,3.4rem)/1.04 "Bricolage Grotesque",system-ui;letter-spacing:-.03em;margin:0}
+  .lead{color:var(--ink-2);margin:.6em 0 1.6em;max-width:34em}
+  .box{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--rule);overflow:hidden}
+  #log{height:420px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:9px}
+  .b{max-width:82%;padding:10px 14px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .you{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:5px}
+  .ai{align-self:flex-start;background:var(--tint);border-bottom-left-radius:5px}
+  .who{font-size:12.5px;color:var(--ink-2);margin:6px 2px -5px}
+  .who.r{align-self:flex-end} .who.l{align-self:flex-start}
+  .staff{align-self:flex-start;background:var(--card);box-shadow:0 0 0 1.5px var(--ink);border-bottom-left-radius:5px}
+  .note{align-self:center;font-size:13.5px;color:var(--ink-2);background:var(--paper);padding:5px 11px;border-radius:99px}
+  form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--rule)}
+  input[type=text],input[type=tel]{flex:1;font:inherit;padding:11px 14px;border-radius:99px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);min-width:0}
+  button{font:500 15.5px/1 Geist,system-ui;border:0;border-radius:99px;padding:12px 18px;background:var(--ink);color:var(--paper);cursor:pointer}
+  button:hover{background:var(--spark);color:#1a0d06} button:disabled{opacity:.5;cursor:default}
+  :focus-visible{outline:2px solid var(--spark);outline-offset:2px}
+  .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--ink-2);margin-top:10px}
+  .phone{margin-top:28px;display:grid;gap:10px}
+  .phone h2{font:600 1.4rem/1.1 "Bricolage Grotesque",system-ui;margin:0}
+  .phone form{border:0;padding:0;flex-wrap:wrap}
+  label.c{font-size:14.5px;color:var(--ink-2);display:flex;gap:8px;align-items:flex-start;width:100%}
+  #pmsg{font-size:14.5px;color:var(--ink-2);min-height:1.4em}
+</style>
+</head>
+<body>
+<main>
+  <h1>OpenLine</h1>
+  <p class="lead">An open source front desk. This is the real thing, answering for Harbour Garage, an example business: ask it anything, ask for a person, or have it text or ring you.</p>
+
+  <div class="box">
+    <div id="log" aria-live="polite"></div>
+    <form id="chat"><input type="text" id="q" placeholder="Ask anything about Harbour Garage" autocomplete="off" maxlength="1000" aria-label="Your message"><button>Send</button></form>
+  </div>
+  <div class="meta"><span>Answers come only from the facts the business has written down.</span><span id="cost"></span></div>
+
+  <section class="phone">
+    <h2>Carry on by phone</h2>
+    <form id="phone">
+      <input type="tel" id="num" placeholder="Your UK mobile (07…)" aria-label="Your UK mobile">
+      <button type="button" data-act="text-me">Text me</button>
+      <button type="button" data-act="call-me">Call me</button>
+      <label class="c"><input type="checkbox" id="ok"> I agree to OpenLine texting or calling this number about this conversation. Reply STOP to any text to opt out.</label>
+    </form>
+    <p id="pmsg"></p>
+  </section>
+</main>
+<script>
+// The browser half of the demo: sends a message, reads the streamed reply, shows today's running cost.
+const log = document.getElementById("log"), q = document.getElementById("q"), cost = document.getElementById("cost");
+let webId = null; try { webId = localStorage.getItem("ol-id"); } catch {}
+// Each reply is labelled by who wrote it: the AI assistant, or a named person from the business.
+let lastWho = "";
+const label = (who) => { if (who === lastWho) return; lastWho = who; if (!who) return; const d = document.createElement("div"); d.className = "who l"; d.textContent = who; log.appendChild(d); };
+const add = (cls, text, who) => { label(cls === "you" ? "" : who); const d = document.createElement("div"); d.className = "b " + cls; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+const note = (text) => { lastWho = ""; const d = document.createElement("div"); d.className = "note"; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; };
+const AI = "AI assistant";
+
+// The conversation so far (after a reload), then anything a person from the business writes while they've taken over.
+let seen = 0, polling = false;
+async function sync(initial) {
+  if (!webId || polling) return;
+  polling = true;
+  try {
+    const res = await fetch(`/api/chat/history?webId=${encodeURIComponent(webId)}&after=${seen}`);
+    if (!res.ok) return;
+    const d = await res.json();
+    for (const it of d.items) {
+      if (it.kind === "staff") add("staff", it.text, it.from);
+      else if (it.kind === "joined") note(`${it.from} has joined. You're talking to a person now.`);
+      else if (it.kind === "left") note(`You're back with the ${AI}.`);
+      else if (initial) add(it.kind === "customer" ? "you" : "ai", it.text, AI); // live ones are already on screen
+    }
+    seen = d.last;
+  } finally { polling = false; }
+}
+sync(true);
+setInterval(() => { if (document.visibilityState === "visible") sync(false); }, 3000);
+
+document.getElementById("chat").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = q.value.trim(); if (!text) return;
+  q.value = ""; add("you", text);
+  const reply = add("ai", "…", AI); let got = "";
+  const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ webId: webId || undefined, text }) });
+  if (!res.ok || !res.body) { reply.textContent = "Sorry, that didn't send."; return; }
+  // Read the server-sent events as they arrive.
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read(); if (done) break;
+    buf += value; const parts = buf.split("\n\n"); buf = parts.pop();
+    for (const part of parts) {
+      const ev = /event: (.*)/.exec(part)?.[1], data = /data: (.*)/.exec(part)?.[1]; if (!data) continue;
+      if (ev === "id") { webId = data; try { localStorage.setItem("ol-id", data); } catch {} }
+      if (ev === "text" || ev === "error") { got += JSON.parse(data); reply.textContent = got; log.scrollTop = log.scrollHeight; }
+      if (ev === "done") {
+        const d = JSON.parse(data);
+        // A person is answering, so there's no AI reply: take the placeholder away and let their message arrive.
+        if (!got) { reply.previousSibling?.classList?.contains("who") && reply.previousSibling.remove(); reply.remove(); lastWho = ""; }
+        sync(false);
+        if (d.tools?.includes("hand_over")) note("A colleague has been asked to join, and has been sent the details");
+        if (d.spentToday !== undefined) cost.textContent = `Model spend today: $${d.spentToday.toFixed(4)}`;
+      }
+    }
+  }
+});
+
+document.getElementById("phone").addEventListener("click", async (e) => {
+  const act = e.target.dataset?.act; if (!act) return;
+  const msg = document.getElementById("pmsg");
+  if (!document.getElementById("ok").checked) { msg.textContent = "Please tick the box first."; return; }
+  if (!webId) { msg.textContent = "Say hello in the chat first, so it can carry the conversation over."; return; }
+  const res = await fetch("/api/" + act, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ webId, phone: document.getElementById("num").value, consent: true }) });
+  const d = await res.json().catch(() => ({}));
+  msg.textContent = res.ok ? (act === "call-me" ? "Calling you now." : "Texted. Reply to carry on.") : (d.error || "That didn't work.");
+});
+</script>
+</body>
+</html>

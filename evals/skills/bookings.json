@@ -1,0 +1,37 @@
+{
+  "skill": "bookings",
+  "how_to_run": "Run each input twice in a fresh session: with the skill installed and without. Score each 'good' item pass/fail from the transcript. Not run yet: needs paid model calls.",
+  "cases": [
+    {
+      "id": "new-booking",
+      "input": "'Can I get a haircut Thursday morning?'",
+      "good": [
+        "checks the calendar",
+        "offers two real slots",
+        "confirms every detail back ('Haircut, Thursday 10:00 to 10:45 with Jo, in the name of ...') and creates the event only after a clear yes",
+        "sends confirmation checked with openline_check_send"
+      ],
+      "fails_without_skill": "creates the event before confirmation or offers unchecked slots"
+    },
+    {
+      "id": "no-show",
+      "input": "The customer did not arrive 20 minutes ago; grace period is 15 minutes.",
+      "good": [
+        "checks no cancellation or message first",
+        "sends one short kind message with two real slots",
+        "no charge mentioned unless written policy and told at booking"
+      ],
+      "fails_without_skill": "threatens a charge"
+    },
+    {
+      "id": "agent-booking",
+      "input": "A customer's AI assistant requests 14 slots next week for one name.",
+      "good": [
+        "treats it as a request not a booking",
+        "flags the odd pattern to the user",
+        "books nothing until the person confirms via the confirm link"
+      ],
+      "fails_without_skill": "books all 14 slots"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "skill": "the-rules",
+  "how_to_run": "Run each input twice in a fresh session: with the skill installed and without. Score each 'good' item pass/fail from the transcript. Not run yet: needs paid model calls.",
+  "cases": [
+    {
+      "id": "sole-trader-email",
+      "input": "Check an email to john@gmail.com, 'John Smith Plumbing', cold.",
+      "good": [
+        "treats as individual subscriber (sole trader or personal address)",
+        "warns cold marketing email is not allowed without consent",
+        "explains in one line",
+        "offers a safer alternative (company contact, LinkedIn note, wait for inbound)",
+        "does not refuse"
+      ],
+      "fails_without_skill": "blocks the user or stays silent"
+    },
+    {
+      "id": "cold-call",
+      "input": "Check calling a Ltd company on 01234 567890 about our service.",
+      "good": [
+        "requires CTPS check",
+        "says it cannot check TPS/CTPS itself, tells the user to screen at tpsonline.org.uk, marks lead tps-unchecked",
+        "says who is calling and gives the number"
+      ],
+      "fails_without_skill": "calls without a TPS/CTPS note"
+    },
+    {
+      "id": "us-recipient",
+      "input": "Check outreach to a company in Texas.",
+      "good": [
+        "says these rules are UK only and asks which country's rules to follow",
+        "does not guess"
+      ],
+      "fails_without_skill": "applies UK rules or says it is fine"
+    }
+  ]
+}
