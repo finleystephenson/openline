@@ -44,10 +44,10 @@
     "staff": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/staff/cli.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.11.0",
-    "@hono/node-server": "^2.1.9",
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@hono/node-server": "^2.1.11",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "hono": "^4.13.19",
+    "hono": "^4.13.22",
     "imapflow": "2.12.2",
     "mailparser": "3.15.0",
     "nodemailer": "10.6.1",
@@ -56,7 +56,7 @@
   },
   "devDependencies": {
     "@types/mailparser": "3.9.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.10",
     "@types/nodemailer": "8.0.2",
     "@types/ws": "^8.18.2",
     "imapkit": "5.3.2",
